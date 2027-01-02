@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="fonts/Rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/AtkinsonHyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=202701012226">
+<link rel="stylesheet" href="css/site.css?v=202701020242">
 </head>
 <body class="doc-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 
 <main id="main" class="doc">
 <h1>Privacy policy</h1>
-<p class="updated">Last updated 9 November 2026.</p>
+<p class="updated">Last updated 2 January 2027.</p>
 
 <div class="callout">
   <h2>The short version</h2>
@@ -89,7 +89,13 @@
 <p>You can stop at any time: switch back to the phone’s own model, or delete the key in Settings. From then on nothing more is sent. To have a service delete what it already received, ask that service.</p>
 <h3>With your home computer</h3>
 <p>If you set up Ozen on a computer of your own, the phone sends it the microphone sound while captions are on and gets the words back. The computer doesn’t save the sound or the captions. Its log notes the phone’s network address and how many minutes of sound it handled, but not the words.</p>
-<p>On your home network the connection isn’t encrypted. Ozen only allows that for a computer on your home network or your own private Tailscale network. A connection from outside the home has to use an encrypted (wss://) address.</p>
+<p>How the connection is protected depends on how you connected the phone:</p>
+<ul>
+  <li><strong>You scanned the QR code</strong> on the computer’s screen: on your home network the connection is encrypted, and the phone checks that it is talking to the computer whose code you scanned. This is the safest way, and the one we recommend.</li>
+  <li><strong>You typed the address</strong> (from version 0.4.5): Ozen tries an encrypted connection first. If that works, the phone remembers that computer’s certificate and from then on accepts only it. On that first connection it can’t check that the computer really is yours.</li>
+</ul>
+<p>If an encrypted connection isn’t possible, for example because the computer runs an old version, Ozen asks before it connects without encryption. If you say no, no sound is sent over that connection. If you say yes, someone on the same network who can read the traffic could get the sound, the pairing code and the names and words you saved. Your answer is remembered for that address, so it also applies when the phone is on another network.</p>
+<p>In earlier versions, a typed home address is not encrypted. Ozen only allows a connection without its own encryption to an address on a home network or on Tailscale. An internet address has to be encrypted (wss://).</p>
 <h3>What stays on your phone</h3>
 <table>
   <thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead>
@@ -97,14 +103,14 @@
     <tr><td data-label="What">Saved conversations (you can turn saving off)</td><td data-label="How long">Until you delete them, or automatic deletion does</td></tr>
     <tr><td data-label="What">Settings, names, alert words, and saved speakers’ voice prints</td><td data-label="How long">Until you change or delete them</td></tr>
     <tr><td data-label="What">Keys for online services and the home computer’s pairing code, in the iPhone’s Keychain or, on Android, encrypted in the app’s private storage with a key the phone’s Keystore protects</td><td data-label="How long">Until you delete them</td></tr>
-    <tr><td data-label="What">Short sound clips, only when you mark a problem</td><td data-label="How long">Up to 5, the newest kept</td></tr>
+    <tr><td data-label="What">Short sound clips, only when you mark a problem</td><td data-label="How long">Up to 5, the newest kept. From version 0.4.5, deleting a conversation also deletes its clips</td></tr>
     <tr><td data-label="What">A short journal of what the captions did</td><td data-label="How long">About 500 lines; older lines drop off</td></tr>
   </tbody>
 </table>
 <p>A voice print is a short list of numbers that describes a voice. The recording itself isn’t kept. On iPhone, saved conversations and settings are included in the phone’s iCloud or computer backup when backup is on. On Android, app backup is switched off.</p>
 <p>Everything can be deleted inside the app. The <a href="https://github.com/arbelonson-source/ozen/blob/master/docs/privacy.md">app’s privacy guide</a> shows where each delete button is. Deleting the app removes its files, but an iPhone can keep Keychain items, so delete your keys and pairing code first.</p>
 <h3>Diagnostics reports</h3>
-<p>The app can build a report about its own state, to help fix problems. Nothing sends it by itself. It goes out only if you share it, copy it or send it to your home computer, and you can read it first. It leaves out the sound, your conversations, speaker names, voice prints, your word lists and your keys.</p>
+<p>The app can build a report about its own state, to help fix problems. Nothing sends it by itself. It goes out only if you share it, copy it or send it to your home computer, and you can read it first. If you mark a problem while saving conversations is on, the report can include a few caption lines from that moment. From version 0.4.5 it leaves out lines from deleted conversations and words said while saving was off. It never includes sound, voice prints, your word lists or your keys.</p>
 <h3>App stores</h3>
 <p>Ozen for iPhone and iPad is in Apple’s App Store. Apple may collect its own information about downloads and crashes, under its own policies. Ozen for Android isn’t in Google Play: it is downloaded from the releases page on GitHub.</p>
 
